@@ -135,7 +135,7 @@ python -m streamlit run app.py
 ![Dashboard](screenshots/Dashboard.png (nexus))
 
 ### 📚 Learn & Explore
-![Learn and Explore](screenshots/Learn and explore.png (nexus))
+![Learn and Explore](screenshots/Learn-and-explore.png (nexus))
 
 ### 💡 Prompt Lab
 ![Prompt Lab](screenshots/prompt-lab.png (nexus))
