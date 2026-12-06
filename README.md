@@ -6,7 +6,7 @@ Generative AI & LLM Development Lab
 
 Try NEXUS AI STUDIO here:
 
-https://nexus-ai-studio-btbd3xtjxxiww8dptcykqh.streamlit.app/
+https://nexus-ai-studio-ax2brgswm7ys4dmtkupuj5.streamlit.app/
 
 <p align="center">
   <b>Explore. Experiment. Engineer Intelligence.</b>
