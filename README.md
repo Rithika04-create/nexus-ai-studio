@@ -2,6 +2,12 @@
 
 Generative AI & LLM Development Lab
 
+## 🚀 Live Demo
+
+Try NEXUS AI STUDIO here:
+
+https://nexus-ai-studio-btbd3xtjxxiww8dptcykqh.streamlit.app/
+
 <p align="center">
   <b>Explore. Experiment. Engineer Intelligence.</b>
 </p><p align="center">
