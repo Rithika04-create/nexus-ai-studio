@@ -129,6 +129,29 @@ python -m streamlit run app.py
 - Enhance saved workspace and personalization features.
 - Deploy the application for wider accessibility.
 
+  ## 📸 NEXUS AI STUDIO – Project Gallery
+
+### 🏠 Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### 📚 Learn & Explore
+![Learn and Explore](screenshots/learn%20and%20explore.png)
+
+### 💡 Prompt Lab
+![Prompt Lab](screenshots/prompt-lab.png)
+
+### ✍️ Text Studio
+![Text Studio](screenshots/text_studio.png)
+
+### 🔤 Tokenizer Lab
+![Tokenizer Lab](screenshots/tokenizer-lab.png)
+
+### 🎬 Video Prompt Lab
+![Video Prompt Lab](screenshots/video-prompt-lab.png)
+
+### 🎙️ Voice Studio
+![Voice Studio](screenshots/voice-studio.png)
+
 👩‍💻 Developer
 
 Rithika S
