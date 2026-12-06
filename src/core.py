@@ -2,7 +2,7 @@ import os
 import base64
 from io import BytesIO
 from pathlib import Path
-from wsgiref import types
+from google.genai import types
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -37,47 +37,44 @@ def get_client():
     return genai.Client(
         api_key=key,
         http_options=types.HttpOptions(
-            api_version="v1beta"
+            api_version="v1beta",
+            timeout=120000
         )
     )
+    
 # ============================================================
 # TEXT GENERATION
 # ============================================================
 
-def generate_text(
-    prompt,
-    system="You are a helpful assistant.",
-    temperature=0.6,
-    max_tokens=1200
-):
-
+def generate_image(prompt, aspect="1:1"):
     try:
-        response = get_client().models.generate_content(
-            model=os.getenv(
-                "GEMINI_TEXT_MODEL",
-                "gemini-3.8-flash"
-            ),
-            contents=prompt,
-            config={
-                "system_instruction": system,
-                "temperature": temperature,
-                "max_output_tokens": max_tokens
-            }
+        client = get_client()
+
+        model = os.getenv(
+            "GEMINI_IMAGE_MODEL",
+            "gemini-3.1-flash-lite-image"
+        ).strip()
+
+        interaction = client.interactions.create(
+            model=model,
+            input=prompt,
+            response_modalities=["image"]
         )
 
-        result = response.text
+        generated = getattr(interaction, "output_image", None)
 
-        if not result:
-            raise RuntimeError("Gemini returned an empty text response.")
+        if generated is None or not generated.data:
+            raise RuntimeError(
+                "Gemini completed without returning image data."
+            )
 
-        return result
+        return base64.b64decode(generated.data)
 
     except Exception as exc:
         raise RuntimeError(
-            f"Gemini text generation failed: {exc}"
+            f"Image generation failed: {exc}"
         ) from exc
-
-
+    
 # ============================================================
 # IMAGE GENERATION - NANO BANANA
 # ============================================================
