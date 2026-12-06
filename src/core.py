@@ -2,7 +2,6 @@ import os
 import base64
 from io import BytesIO
 from pathlib import Path
-from google.genai import types
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -41,42 +40,47 @@ def get_client():
             timeout=120000
         )
     )
-    
+
+
 # ============================================================
 # TEXT GENERATION
 # ============================================================
 
-def generate_image(prompt, aspect="1:1"):
+def generate_text(
+    prompt,
+    system="You are a helpful assistant.",
+    temperature=0.6,
+    max_tokens=1200
+):
     try:
-        client = get_client()
-
-        model = os.getenv(
-            "GEMINI_IMAGE_MODEL",
-            "gemini-3.1-flash-lite-image"
-        ).strip()
-
-        interaction = client.interactions.create(
-            model=model,
-            input=prompt,
-            response_modalities=["image"]
+        response = get_client().models.generate_content(
+            model=os.getenv(
+                "GEMINI_TEXT_MODEL",
+                "gemini-3.8-flash"
+            ),
+            contents=prompt,
+            config={
+                "system_instruction": system,
+                "temperature": temperature,
+                "max_output_tokens": max_tokens
+            }
         )
 
-        generated = getattr(interaction, "output_image", None)
+        result = response.text
 
-        if generated is None or not generated.data:
-            raise RuntimeError(
-                "Gemini completed without returning image data."
-            )
+        if not result:
+            raise RuntimeError("Gemini returned an empty text response.")
 
-        return base64.b64decode(generated.data)
+        return result
 
     except Exception as exc:
         raise RuntimeError(
-            f"Image generation failed: {exc}"
+            f"Gemini text generation failed: {exc}"
         ) from exc
-    
+
+
 # ============================================================
-# IMAGE GENERATION - NANO BANANA
+# IMAGE GENERATION
 # ============================================================
 
 def generate_image(prompt, aspect="1:1"):
@@ -106,12 +110,12 @@ def generate_image(prompt, aspect="1:1"):
             f"Image generation failed: {exc}"
         ) from exc
 
+
 # ============================================================
 # VOICE GENERATION
 # ============================================================
 
 def make_speech(text, lang="en"):
-
     try:
         from gtts import gTTS
 
@@ -127,7 +131,7 @@ def make_speech(text, lang="en"):
 
     except Exception as exc:
         raise RuntimeError(
-            f"Voice generation failed. Check internet and language support: {exc}"
+            f"Voice generation failed: {exc}"
         ) from exc
 
 
@@ -136,7 +140,6 @@ def make_speech(text, lang="en"):
 # ============================================================
 
 def extract_text(uploaded):
-
     name = uploaded.name.lower()
 
     if name.endswith(".txt"):
