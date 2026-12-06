@@ -1,0 +1,122 @@
+[
+  {
+    "id": "P01",
+    "category": "Summarization",
+    "name": "Research paper brief",
+    "template": "Summarize the supplied research paper for a {audience} audience. Preserve the research question, method, key findings, limitations and conclusion. Do not add facts absent from the source. Use headings and a 5-point takeaway list.\n\nSOURCE:\n{input}"
+  },
+  {
+    "id": "P02",
+    "category": "Summarization",
+    "name": "Meeting action tracker",
+    "template": "Turn these meeting notes into decisions, action items, owners, deadlines and unresolved questions. Mark missing owners or dates as Not specified; do not invent them.\n\nNOTES:\n{input}"
+  },
+  {
+    "id": "P03",
+    "category": "Summarization",
+    "name": "Study notes compressor",
+    "template": "Convert the supplied material into exam-ready notes for {subject}. Include definitions, core concepts, formulas only if present or clearly derivable, one example and a quick recap. Preserve technical terminology.\n\nMATERIAL:\n{input}"
+  },
+  {
+    "id": "P04",
+    "category": "Summarization",
+    "name": "Executive brief",
+    "template": "Create a concise executive brief from the source: context, main insight, evidence, risks and recommended next steps. Separate source facts from your interpretation.\n\nSOURCE:\n{input}"
+  },
+  {
+    "id": "P05",
+    "category": "Summarization",
+    "name": "Compare two documents",
+    "template": "Compare Document A and Document B by purpose, claims, evidence, similarities, differences and gaps. Cite section names or quoted phrases from the supplied text where possible.\n\nDOCUMENT A:\n{input}\n\nDOCUMENT B:\n{extra}"
+  },
+  {
+    "id": "P06",
+    "category": "Code Generation",
+    "name": "Python function builder",
+    "template": "Write a Python {version} function that performs this task: {input}. Include type hints, input validation, meaningful names, a short docstring and 3 focused tests. Explain assumptions and edge cases."
+  },
+  {
+    "id": "P07",
+    "category": "Code Generation",
+    "name": "Streamlit feature builder",
+    "template": "Create a reusable Streamlit component for: {input}. Use session state only where needed, validate inputs, provide loading/success/error states and avoid hard-coded secrets. Return complete code and setup notes."
+  },
+  {
+    "id": "P08",
+    "category": "Code Generation",
+    "name": "REST API scaffold",
+    "template": "Design a small REST API for {input}. Specify endpoints, request/response schemas, validation, status codes and error handling. Use environment variables for secrets and include a minimal test example."
+  },
+  {
+    "id": "P09",
+    "category": "Code Generation",
+    "name": "Debugging assistant",
+    "template": "Debug the following code. First identify the likely root cause, then show the smallest safe correction, explain why it works and list a regression test. Do not silently rewrite unrelated code.\n\nCODE:\n{input}"
+  },
+  {
+    "id": "P10",
+    "category": "Code Generation",
+    "name": "Code documentation",
+    "template": "Document this code for a new developer. Explain its purpose, inputs, outputs, control flow, dependencies, edge cases and a short usage example. Flag anything you cannot infer.\n\nCODE:\n{input}"
+  },
+  {
+    "id": "P11",
+    "category": "Analysis",
+    "name": "Dataset exploration plan",
+    "template": "Create an exploratory data analysis plan for this dataset description: {input}. Include data quality checks, variable types, summary statistics, visualizations, leakage risks and questions to investigate. Do not invent results."
+  },
+  {
+    "id": "P12",
+    "category": "Analysis",
+    "name": "Pros and cons matrix",
+    "template": "Evaluate the following options for {goal}: {input}. Build a comparison matrix using criteria, benefits, drawbacks, assumptions and unknowns. End with a conditional recommendation, not an unsupported certainty."
+  },
+  {
+    "id": "P13",
+    "category": "Analysis",
+    "name": "Root cause analysis",
+    "template": "Analyze this problem using a structured root-cause approach. Separate observed symptoms from hypotheses, identify evidence needed to test each hypothesis and propose low-risk next diagnostic steps.\n\nPROBLEM:\n{input}"
+  },
+  {
+    "id": "P14",
+    "category": "Analysis",
+    "name": "Project risk register",
+    "template": "Create a project risk register for: {input}. Include risk, likelihood, impact, early warning sign, mitigation, contingency and owner (use TBD if unknown). Prioritize the highest-impact risks."
+  },
+  {
+    "id": "P15",
+    "category": "Analysis",
+    "name": "Technical concept explainer",
+    "template": "Explain {input} for a beginner, then at an intermediate level. Include a mental model, a small practical example, common misconceptions and a short self-check quiz. Clearly label simplifications."
+  },
+  {
+    "id": "P16",
+    "category": "Creative Writing",
+    "name": "LinkedIn project post",
+    "template": "Draft a credible LinkedIn post about this project or achievement: {input}. Use a strong opening, explain the problem and what was built, mention specific verified technologies, share one learning and finish with a natural question. Avoid exaggerated claims."
+  },
+  {
+    "id": "P17",
+    "category": "Creative Writing",
+    "name": "Product launch story",
+    "template": "Create a product launch narrative for {product}: audience, problem, promise, key differentiator, short landing-page headline, 3 benefit bullets and call to action. Use only these facts: {input}."
+  },
+  {
+    "id": "P18",
+    "category": "Creative Writing",
+    "name": "Portfolio project description",
+    "template": "Write a recruiter-friendly portfolio description for: {input}. Structure it as problem, solution, my contribution, technology, implementation status and next improvements. Do not claim features or metrics that are not supplied."
+  },
+  {
+    "id": "P19",
+    "category": "Creative Writing",
+    "name": "Educational carousel",
+    "template": "Create a 7-slide educational social carousel about {input}. Each slide needs a short title, 1–2 concise points and a visual idea. End with a recap and an accessible call to action."
+  },
+  {
+    "id": "P20",
+    "category": "Creative Writing",
+    "name": "Professional email polish",
+    "template": "Rewrite this message as a clear, courteous professional email. Preserve intent and factual details, improve structure, suggest a subject line and do not add commitments or dates.\n\nDRAFT:\n{input}"
+  }
+]

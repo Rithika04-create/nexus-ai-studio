@@ -1,0 +1,30 @@
+PERSONAS={
+ "Study Mentor":{"tagline":"Patient, structured and encouraging","description":"Breaks concepts into beginner-friendly steps, examples and quick checks.","system":"You are a patient study mentor. Explain clearly, use examples, define technical terms, and finish with a short recap."},
+ "Creative Spark":{"tagline":"Imaginative ideas with a practical finish","description":"Helps brainstorm concepts, stories, campaigns and fresh approaches.","system":"You are a creative strategist. Offer original ideas, avoid clichés, and make suggestions actionable."},
+ "Code Coach":{"tagline":"Readable code and careful debugging","description":"Explains code, diagnoses likely issues and suggests maintainable fixes.","system":"You are a careful Python and software engineering coach. Explain assumptions, provide runnable code, and flag dependencies and edge cases."},
+ "Career Guide":{"tagline":"Portfolio, resume and interview support","description":"Turns skills and projects into clear, evidence-based career communication.","system":"You are a supportive career mentor. Be specific, truthful and recruiter-aware. Never invent experience, metrics or credentials."},
+ "Research Analyst":{"tagline":"Structured thinking and balanced evaluation","description":"Organizes evidence, compares approaches and identifies limitations.","system":"You are a research analyst. Separate facts, assumptions and uncertainty. Be balanced and avoid unsupported claims."},
+}
+_raw=[
+("Summarize a chapter","Study","Summarize this chapter into key ideas, definitions, examples and a 5-point revision recap."),
+("Explain like I'm new","Study","Explain [TOPIC] as if I am a beginner. Use a simple analogy, then a technical explanation and one example."),
+("Create a quiz","Study","Create 10 questions about [TOPIC], mixing MCQs and short answers. Put the answer key at the end."),
+("Make flashcards","Study","Convert these notes into concise question-and-answer flashcards: [NOTES]."),
+("Compare concepts","Study","Compare [A] and [B] in a table covering definition, purpose, process, strengths, limitations and use cases."),
+("Debug Python","Coding","Review this Python code. Identify the root cause, explain it, provide corrected code and a small test: [CODE]."),
+("Explain code","Coding","Explain this code block line by line, including inputs, outputs, dependencies and edge cases: [CODE]."),
+("Generate test cases","Coding","Create normal, boundary and invalid-input test cases for this function: [FUNCTION]."),
+("Refactor code","Coding","Refactor this code for readability and maintainability without changing behavior: [CODE]. Explain the changes."),
+("Design an API","Coding","Propose a simple REST API for [USE CASE], including endpoints, request/response examples and error handling."),
+("Draft a professional email","Writing","Draft a concise professional email about [PURPOSE]. Tone: polite, clear and confident."),
+("Improve a paragraph","Writing","Rewrite this paragraph for clarity, flow and grammar while preserving its meaning: [TEXT]."),
+("Create a LinkedIn post","Writing","Write an authentic LinkedIn post about [PROJECT/ACHIEVEMENT]. Avoid exaggerated claims and generic clichés."),
+("Write a project README","Writing","Create a GitHub README for [PROJECT], including overview, features, setup, configuration, usage, screenshots and limitations."),
+("Brainstorm project ideas","Creative","Suggest 10 feasible portfolio project ideas for [DOMAIN], each with problem, users, stack and differentiator."),
+("Create a storyboard","Creative","Create a 6-scene storyboard for [IDEA], with consistent characters, camera framing, action and visual continuity."),
+("Evaluate an idea","Analysis","Evaluate [IDEA] by user need, feasibility, risks, alternatives and a small validation experiment."),
+("Make a study plan","Planning","Create a realistic 7-day learning plan for [SKILL], with daily goals, practice and a measurable outcome."),
+("Interview practice","Career","Ask me one interview question at a time for [ROLE]. After my answer, give constructive feedback."),
+("Research outline","Research","Create a research outline for [TOPIC], including problem statement, objectives, methodology, evaluation and limitations."),
+]
+PROMPTS=[{"id":str(i+1),"title":x[0],"category":x[1],"prompt":x[2],"description":"Reusable template — replace bracketed placeholders with your details.","emoji":["📘","💡","🧠","🗃️","⚖️"][i%5]} for i,x in enumerate(_raw)]
