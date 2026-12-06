@@ -132,25 +132,25 @@ python -m streamlit run app.py
   ## 📸 NEXUS AI STUDIO – Project Gallery
 
 ### 🏠 Dashboard
-![Dashboard](screenshots/Dashboard.png)
+![Dashboard](screenshots/Dashboard.png (nexus))
 
 ### 📚 Learn & Explore
-![Learn and Explore](screenshots/learn%20and%20explore.png)
+![Learn and Explore](screenshots/Learn and explore.png (nexus))
 
 ### 💡 Prompt Lab
-![Prompt Lab](screenshots/prompt-lab.png)
+![Prompt Lab](screenshots/prompt-lab.png (nexus))
 
 ### ✍️ Text Studio
-![Text Studio](screenshots/text_studio.png)
+![Text Studio](screenshots/text_studio.png (nexus))
 
 ### 🔤 Tokenizer Lab
-![Tokenizer Lab](screenshots/tokenizer-lab.png)
+![Tokenizer Lab](screenshots/tokenizer-lab.png (nexus))
 
 ### 🎬 Video Prompt Lab
-![Video Prompt Lab](screenshots/video-prompt-lab.png)
+![Video Prompt Lab](screenshots/video-prompt-lab.png (nexus))
 
 ### 🎙️ Voice Studio
-![Voice Studio](screenshots/voice-studio.png)
+![Voice Studio](screenshots/voice-studio.png (nexus))
 
 👩‍💻 Developer
 
